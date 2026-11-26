@@ -1,12 +1,13 @@
 // ==UserScript==
 // @name        Any Emoji Replacer
 // @namespace   https://github.com/cbaoth/userscripts
-// @version     2026-09-18
+// @version     2026-11-26
 // @description Replace emojis with customizable alternatives on all websites, e.g. to reduce emotional impact or just for fun.
 // @author      cbaoth235
 // @license     MIT
 //
 // @match       *://*/*
+// @exclude     *://challenges.cloudflare.com/*
 //
 // @grant       GM.getValue
 // @grant       GM.setValue

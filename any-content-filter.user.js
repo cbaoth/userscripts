@@ -1,12 +1,13 @@
 // ==UserScript==
 // @name         Any Content Filter
 // @namespace    https://github.com/cbaoth/userscripts
-// @version      2026-11-05T204352
+// @version      2026-11-26
 // @description  Blur, mask, hide or highlight page content (text, images, links, usernames) by per-site rules with regexes and word lists, plus reveal-on-hover and keyboard quick-add.
 // @author       cbaoth235
 // @license      MIT
 //
 // @match        *://*/*
+// @exclude      *://challenges.cloudflare.com/*
 //
 // @grant        GM.getValue
 // @grant        GM.setValue
@@ -1482,8 +1483,13 @@
     //  CLOUDFLARE GUARD
     // -----------------------------------------------------------------------
 
+    // The Turnstile widget is an iframe on challenges.cloudflare.com (title
+    // "Checking your Browser…"); touching its DOM fails the check. @exclude
+    // keeps the script out of it; the host/path test covers user overrides.
     function isCloudflareChallenge() {
         return (
+            location.hostname === 'challenges.cloudflare.com' ||
+            location.pathname.startsWith('/cdn-cgi/challenge-platform/') ||
             document.title === 'Just a moment...' ||
             document.title.includes('Cloudflare') ||
             document.querySelector('#cf-challenge-form, #cf-turnstile, .cf-turnstile, #cf-turnstile-script') !== null ||
